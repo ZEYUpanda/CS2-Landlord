@@ -123,3 +123,11 @@ GitHub Actions 会自动在 `windows-latest` 上：
 - 如有建议或 BUG 欢迎指出，一起学习
 - 邮箱：iPanda02@qq.com
 - 交流群 QQ：1134024845
+
+## 支持一下熊猫
+
+这是一个包租公收益计算的小项目，完全免费、没有广告，熊猫一直在与 AI 斗智斗勇，作为项目经理还是觉得很有成就感的。如果这个项目为各位包租公起到了帮助，赏根竹子支持一下熊猫就好啦 🥰 大家的支持是我迭代更新的动力（Token 在燃烧 😭）
+
+<p align="center">
+  <img src="docs/sponsor-alipay.jpg" alt="支付宝收款码" width="300">
+</p>
