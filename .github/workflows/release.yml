@@ -1,0 +1,93 @@
+name: Build and Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version without leading v (e.g. 3.0.0)"
+        required: true
+        default: "3.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Resolve version
+        id: ver
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            V="${{ inputs.version }}"
+          else
+            V="${GITHUB_REF_NAME#v}"
+          fi
+          V="${V#v}"
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          echo "Building version: $V"
+
+      - name: Syntax check
+        run: python -m py_compile server.py auto_update.py configure.py scripts/build_release.py
+
+      - name: Download Python 3.11.9 embeddable package
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri "https://www.python.org/ftp/python/3.11.9/python-3.11.9-embed-amd64.zip" -OutFile "python-embed.zip"
+          Expand-Archive -Path "python-embed.zip" -DestinationPath "build/python-embed" -Force
+
+      - name: Build portable zip and installer payload
+        run: python scripts/build_release.py --version "${{ steps.ver.outputs.version }}" --python-embed build/python-embed
+
+      - name: Install Inno Setup
+        shell: pwsh
+        run: |
+          choco install innosetup -y --no-progress
+          Test-Path "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+
+      - name: Build installer exe
+        shell: pwsh
+        run: |
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          & $iscc "/DMyAppVersion=${{ steps.ver.outputs.version }}" "/DPayloadDir=${{ github.workspace }}\build\payload" "/DOutputDir=${{ github.workspace }}\dist" "installer\CS2-Landlord.iss"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Verify artifacts
+        shell: pwsh
+        run: |
+          $ver = "${{ steps.ver.outputs.version }}"
+          $zip = "dist\CS2-Landlord_v$ver.zip"
+          $exe = "dist\CS2-Landlord-Setup-v$ver.exe"
+          if (!(Test-Path $zip)) { throw "Missing $zip" }
+          if (!(Test-Path $exe)) { throw "Missing $exe" }
+          Get-ChildItem dist | Format-Table Name, Length
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: CS2-Landlord-v${{ steps.ver.outputs.version }}
+          path: |
+            dist/CS2-Landlord_v${{ steps.ver.outputs.version }}.zip
+            dist/CS2-Landlord-Setup-v${{ steps.ver.outputs.version }}.exe
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: |
+            dist/CS2-Landlord_v${{ steps.ver.outputs.version }}.zip
+            dist/CS2-Landlord-Setup-v${{ steps.ver.outputs.version }}.exe

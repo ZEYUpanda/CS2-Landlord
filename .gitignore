@@ -1,0 +1,29 @@
+# ---- 运行时 / 隐私文件：绝对不要提交 ----
+.csqaq_token
+.csqaq_token.tmp
+.csqaqu_token
+.csqaq_cache.json
+warehouse.json
+warehouse.json.tmp
+auto_update.log
+*.bak
+_api_trial_merged.json
+.runtime/
+
+# ---- 构建产物 ----
+dist/
+build/
+*.zip
+*.exe
+python/
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# ---- 编辑器 / 系统 ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

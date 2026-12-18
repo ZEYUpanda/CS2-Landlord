@@ -1,0 +1,17 @@
+# 换行符策略：sh / py / html / txt 必须 LF，Windows 批处理与 Inno 脚本用 CRLF
+* text=auto
+
+*.sh text eol=lf
+*.py text eol=lf
+*.html text eol=lf
+*.txt text eol=lf
+*.md text eol=lf
+*.iss text eol=crlf
+*.bat text eol=crlf
+
+*.zip binary
+*.exe binary
+*.dll binary
+*.pyd binary
+*.png binary
+*.ico binary
