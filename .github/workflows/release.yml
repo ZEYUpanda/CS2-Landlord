@@ -65,7 +65,7 @@ jobs:
         shell: pwsh
         run: |
           $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
-          & $iscc "/DMyAppVersion=${{ steps.ver.outputs.version }}" "/DPayloadDir=${{ github.workspace }}\build\payload" "/DOutputDir=${{ github.workspace }}\dist" "/DMyAppIcon=${{ github.workspace }}\CS2-Landlord.ico" "installer\CS2-Landlord.iss"
+          & $iscc "/DMyAppVersion=${{ steps.ver.outputs.version }}" "/DPayloadDir=${{ github.workspace }}\build\payload" "/DOutputDir=${{ github.workspace }}\dist" "/DMyAppIcon=${{ github.workspace }}\CS2-Landlord.ico" "/DLangFile=${{ github.workspace }}\installer\ChineseSimplified.isl" "installer\CS2-Landlord.iss"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Verify artifacts

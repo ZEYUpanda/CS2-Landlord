@@ -13,6 +13,9 @@
 #ifndef MyAppIcon
   #define MyAppIcon "..\CS2-Landlord.ico"
 #endif
+#ifndef LangFile
+  #define LangFile "..\installer\ChineseSimplified.isl"
+#endif
 
 #define MyAppName "CS2-Landlord 饰品租赁收益计算器"
 #define MyAppPublisher "ZEYUpanda"
@@ -43,7 +46,7 @@ UninstallDisplayIcon={app}\CS2-Landlord.ico
 ShowLanguageDialog=no
 
 [Languages]
-Name: "chinesesimplified"; MessagesFile: "compiler:Languages\ChineseSimplified.isl"
+Name: "chinesesimplified"; MessagesFile: "{#LangFile}"
 
 [Tasks]
 Name: "desktopicon"; Description: "创建桌面快捷方式"; GroupDescription: "附加任务："
