@@ -16,10 +16,10 @@
 
 > 也可以直接下载 `CS2-Landlord_v*.zip` 便携包，解压到固定目录后双击 `一键启动.bat`（同样内置 Python）。
 
-**当前版本 v3.0.0 直接下载：**
+**当前版本 v3.1.0 直接下载：**
 
-- 安装包：[CS2-Landlord-Setup-v3.0.0.exe](https://github.com/ZEYUpanda/CS2-Landlord/releases/download/v3.0.0/CS2-Landlord-Setup-v3.0.0.exe)
-- 便携包：[CS2-Landlord_v3.0.0.zip](https://github.com/ZEYUpanda/CS2-Landlord/releases/download/v3.0.0/CS2-Landlord_v3.0.0.zip)
+- 安装包：[CS2-Landlord-Setup-v3.1.0.exe](https://github.com/ZEYUpanda/CS2-Landlord/releases/download/v3.1.0/CS2-Landlord-Setup-v3.1.0.exe)
+- 便携包：[CS2-Landlord_v3.1.0.zip](https://github.com/ZEYUpanda/CS2-Landlord/releases/download/v3.1.0/CS2-Landlord_v3.1.0.zip)
 
 ### 方式二：从源码运行（macOS / Linux / 开发）
 
@@ -67,6 +67,8 @@ CS2-Landlord/
 ├── 安装依赖-Windows.bat      # 仅检查 Python（标准库即可运行，无第三方依赖）
 ├── 安装依赖-MacLinux.sh
 ├── 部署说明（必读）.txt       # 面向普通用户的部署步骤与常见问题
+├── 更新说明.txt             # 每次版本更新了什么，都记在这里
+├── CS2-Landlord.ico         # 安装包与桌面快捷方式图标
 ├── VERSION                   # 当前版本号（构建脚本默认读取）
 ├── scripts/build_release.py  # 构建发布包：脱敏校验、权限/换行规范化、可选内置 Python
 ├── installer/CS2-Landlord.iss # Inno Setup 安装包脚本
@@ -91,26 +93,26 @@ CS2-Landlord/
 
 ```bash
 # 本地构建便携包（不含内置 Python，约 140 KB）
-python scripts/build_release.py --version 3.0.0
+python scripts/build_release.py --version 3.1.0
 
 # 带 Windows 精简 Python 的完整便携包（需要预先下载并解压 python-3.11.9-embed-amd64.zip）
-python scripts/build_release.py --version 3.0.0 --python-embed path/to/python-embed
+python scripts/build_release.py --version 3.1.0 --python-embed path/to/python-embed
 
 # 只生成安装包用的 build/payload，不生成 zip
-python scripts/build_release.py --version 3.0.0 --python-embed path/to/python-embed --no-zip
+python scripts/build_release.py --version 3.1.0 --python-embed path/to/python-embed --no-zip
 ```
 
-**发布新版本**：修改 `VERSION`（例如 `3.0.1`）并提交 → 打 tag 并推送：
+**发布新版本**：修改 `VERSION`（例如 `3.1.1`）并提交 → 打 tag 并推送：
 
 ```bash
-git tag v3.0.1
-git push origin main v3.0.1
+git tag v3.1.1
+git push origin main v3.1.1
 ```
 
 GitHub Actions 会自动在 `windows-latest` 上：
 
-1. 下载 Python 3.11.9 embeddable 并运行 `scripts/build_release.py`，生成 `CS2-Landlord_v3.0.1.zip`（权限 / 换行 / 脱敏均规范化）；
-2. 用 Inno Setup 编译 `installer/CS2-Landlord.iss`，生成 `CS2-Landlord-Setup-v3.0.1.exe`；
+1. 下载 Python 3.11.9 embeddable 并运行 `scripts/build_release.py`，生成 `CS2-Landlord_v3.1.1.zip`（权限 / 换行 / 脱敏均规范化）；
+2. 用 Inno Setup 编译 `installer/CS2-Landlord.iss`，生成 `CS2-Landlord-Setup-v3.1.1.exe`；
 3. 把 zip 和 exe 一起上传到 GitHub Releases（同时保留为 Actions artifact）。
 
 > 构建脚本会校验 ZIP 的 Unix 权限（目录 0755、`.sh` 与 `python.exe` 0755、其余 0644）和换行符（`.bat` = CRLF，其余 = LF），并清空页面内嵌的 `UPDATE_LOG`。

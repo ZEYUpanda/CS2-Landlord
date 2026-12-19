@@ -1,14 +1,17 @@
 ; CS2-Landlord 安装包脚本（Inno Setup 6）
 ; 由 GitHub Actions 调用：
-;   ISCC.exe /DMyAppVersion=3.0.0 /DPayloadDir=<payload 目录> /DOutputDir=<dist 目录> installer\CS2-Landlord.iss
+;   ISCC.exe /DMyAppVersion=3.1.0 /DPayloadDir=<payload 目录> /DOutputDir=<dist 目录> installer\CS2-Landlord.iss
 #ifndef MyAppVersion
-  #define MyAppVersion "3.0.0"
+  #define MyAppVersion "3.1.0"
 #endif
 #ifndef PayloadDir
   #define PayloadDir "..\build\payload"
 #endif
 #ifndef OutputDir
   #define OutputDir "..\dist"
+#endif
+#ifndef MyAppIcon
+  #define MyAppIcon "..\CS2-Landlord.ico"
 #endif
 
 #define MyAppName "CS2-Landlord 饰品租赁收益计算器"
@@ -35,24 +38,26 @@ SolidCompression=yes
 WizardStyle=modern
 ArchitecturesAllowed=x64
 ArchitecturesInstallIn64BitMode=x64
-UninstallDisplayIcon={app}\python\python.exe
+SetupIconFile={#MyAppIcon}
+UninstallDisplayIcon={app}\CS2-Landlord.ico
 ShowLanguageDialog=no
 
 [Languages]
-Name: "english"; MessagesFile: "compiler:Default.isl"
+Name: "chinesesimplified"; MessagesFile: "compiler:ChineseSimplified.isl"
 
 [Tasks]
-Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription: "Additional tasks:"; Flags: unchecked
-Name: "runconfig"; Description: "Open first-time API Token setup after install"; GroupDescription: "Additional tasks:"
+Name: "desktopicon"; Description: "创建桌面快捷方式"; GroupDescription: "附加任务："
+Name: "runconfig"; Description: "安装完成后打开首次配置（填写 Token）"; GroupDescription: "附加任务："
 
 [Files]
 Source: "{#PayloadDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{autoprograms}\CS2-Landlord 计算器"; Filename: "{app}\{#MyAppExeName}"; WorkingDir: "{app}"; Comment: "启动本地服务并打开租赁收益计算器"
-Name: "{autoprograms}\CS2-Landlord 首次配置 (填写 Token)"; Filename: "{app}\首次配置-Windows.bat"; WorkingDir: "{app}"
-Name: "{autoprograms}\CS2-Landlord 部署说明"; Filename: "{app}\部署说明（必读）.txt"
-Name: "{autodesktop}\CS2-Landlord 计算器"; Filename: "{app}\{#MyAppExeName}"; WorkingDir: "{app}"; Tasks: desktopicon
+Name: "{autoprograms}\CS2-Landlord 计算器"; Filename: "{app}\{#MyAppExeName}"; WorkingDir: "{app}"; IconFilename: "{app}\CS2-Landlord.ico"; Comment: "启动本地服务并打开租赁收益计算器"
+Name: "{autoprograms}\CS2-Landlord 首次配置 (填写 Token)"; Filename: "{app}\首次配置-Windows.bat"; WorkingDir: "{app}"; IconFilename: "{app}\CS2-Landlord.ico"
+Name: "{autoprograms}\CS2-Landlord 部署说明"; Filename: "{app}\部署说明（必读）.txt"; IconFilename: "{app}\CS2-Landlord.ico"
+Name: "{autoprograms}\CS2-Landlord 更新说明"; Filename: "{app}\更新说明.txt"; IconFilename: "{app}\CS2-Landlord.ico"
+Name: "{autodesktop}\CS2-Landlord 计算器"; Filename: "{app}\{#MyAppExeName}"; WorkingDir: "{app}"; IconFilename: "{app}\CS2-Landlord.ico"; Comment: "启动本地服务并打开租赁收益计算器"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\首次配置-Windows.bat"; WorkingDir: "{app}"; Description: "填写我的 CSQAQ API Token（首次使用）"; Flags: postinstall shellexec skipifsilent nowait; Tasks: runconfig

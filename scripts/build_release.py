@@ -7,7 +7,7 @@
   build/payload/                          供 Inno Setup 制作安装包的展开目录
 
 做的事：
-1. 只收录运行所需文件；剔除 .csqaq_token / 日志 / 缓存 / 仓库 / .bak / __pycache__；
+1. 只收录运行所需文件（含 更新说明.txt 与 CS2-Landlord.ico 图标）；剔除 .csqaq_token / 日志 / 缓存 / 仓库 / .bak / __pycache__；
 2. 清空页面里的运行日志 UPDATE_LOG（可能含出包人的出口 IP）；
 3. 统一换行符：.bat 用 CRLF，.sh / .py / .html / .txt 用 LF；
 4. 统一 ZIP 内 Unix 权限：目录 0755、.sh 与 python 可执行文件 0755、其余 0644，
@@ -54,6 +54,12 @@ FILES = [
     '设置定时任务-Windows.bat',
     '设置定时任务-MacLinux.sh',
     '部署说明（必读）.txt',
+    '更新说明.txt',
+]
+
+# 二进制素材（原样复制，不改换行、不做文本脱敏扫描）
+BINARY_FILES = [
+    'CS2-Landlord.ico',
 ]
 
 PKG_ROOT = 'CS2-Landlord'
@@ -121,7 +127,7 @@ def normalize_newlines(name, text):
 
 def collect_sources(token):
     """读取、清洗、校验源码文本；返回 {filename: (text, mode)}"""
-    missing = [f for f in FILES if not os.path.exists(os.path.join(ROOT, f))]
+    missing = [f for f in FILES + BINARY_FILES if not os.path.exists(os.path.join(ROOT, f))]
     if missing:
         raise SystemExit('✗ 缺少文件：' + ', '.join(missing))
     out = {}
@@ -288,6 +294,9 @@ def main():
         text, _ = sources[fn]
         with open(os.path.join(payload, fn), 'w', encoding='utf-8', newline='') as f:
             f.write(text)
+    # 二进制素材原样复制
+    for fn in BINARY_FILES:
+        shutil.copy2(os.path.join(ROOT, fn), os.path.join(payload, fn))
 
     has_python = False
     if args.python_embed:
@@ -297,7 +306,7 @@ def main():
     # payload 里再查一遍文本
     for fn in FILES:
         scan_text('payload:' + fn, open(os.path.join(payload, fn), encoding='utf-8', newline='').read(), token)
-    print('✓ payload 就绪：%s（%d 个文件%s）' % (payload, len(FILES), ' + 内置 Python' if has_python else ''))
+    print('✓ payload 就绪：%s（%d 个文件%s）' % (payload, len(FILES) + len(BINARY_FILES), ' + 内置 Python' if has_python else ''))
     if args.no_zip:
         return 0
 
