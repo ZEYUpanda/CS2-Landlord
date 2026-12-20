@@ -16,10 +16,10 @@
 
 > 也可以直接下载 `CS2-Landlord_v*.zip` 便携包，解压到固定目录后双击 `一键启动.bat`（同样内置 Python）。
 
-**当前版本 v3.1.0 直接下载：**
+**当前版本 v3.2.0 直接下载：**
 
-- 安装包：[CS2-Landlord-Setup-v3.1.0.exe](https://github.com/ZEYUpanda/CS2-Landlord/releases/download/v3.1.0/CS2-Landlord-Setup-v3.1.0.exe)
-- 便携包：[CS2-Landlord_v3.1.0.zip](https://github.com/ZEYUpanda/CS2-Landlord/releases/download/v3.1.0/CS2-Landlord_v3.1.0.zip)
+- 安装包：[CS2-Landlord-Setup-v3.2.0.exe](https://github.com/ZEYUpanda/CS2-Landlord/releases/download/v3.2.0/CS2-Landlord-Setup-v3.2.0.exe)
+- 便携包：[CS2-Landlord_v3.2.0.zip](https://github.com/ZEYUpanda/CS2-Landlord/releases/download/v3.2.0/CS2-Landlord_v3.2.0.zip)
 
 ### 方式二：从源码运行（macOS / Linux / 开发）
 
