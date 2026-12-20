@@ -28,9 +28,9 @@
   .tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-bottom:18px}
   .tab-btn{padding:11px 22px;cursor:pointer;font-size:14px;font-weight:700;color:var(--sub);background:none;border:none;border-bottom:3px solid transparent;margin-bottom:-2px;transition:.15s}
   .tab-btn:hover{color:var(--accent2)}
-  .tab-btn.on{color:var(--accent);border-bottom-color:var(--accent)}
-  .tab-page{display:none}
-  .tab-page.on{display:block}
+  .tab-btn.on{color:var(--accent)!important;border-bottom-color:var(--accent)!important}
+  .tab-page{display:none!important}
+  .tab-page.on{display:block!important}
   /* 卡片与栅格 */
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .grid-wide{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
@@ -64,6 +64,45 @@
   .sortbtn{background:var(--card2);border:1px solid var(--line);color:var(--sub);font-size:11px;padding:6px 10px;border-radius:8px;cursor:pointer;transition:.15s}
   .sortbtn:hover{border-color:var(--accent2);color:var(--accent2)}
   .sortbtn.on{background:var(--accent2);border-color:var(--accent2);color:#fff;font-weight:700}
+  /* 选品推荐 */
+  .rec-ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin:6px 0 4px}
+  .rec-ctl .fld{flex:1;min-width:150px}
+  .rec-ctl .fld label{display:block;font-size:12px;font-weight:700;color:var(--sub);margin-bottom:5px}
+  .rec-ctl .fld .val{color:var(--accent);font-weight:800}
+  .rec-price{display:flex;align-items:center;gap:8px}
+  .rec-price .rg{flex:1;min-width:0;position:relative;height:22px;display:flex;align-items:center}
+  .rec-price .rg input[type=range]{position:absolute;left:0;width:100%;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none}
+  .rec-price .rg input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;pointer-events:auto;width:15px;height:15px;border-radius:50%;background:var(--accent);border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35);cursor:pointer}
+  .rec-price .rg input[type=range]::-moz-range-thumb{pointer-events:auto;width:13px;height:13px;border-radius:50%;background:var(--accent);border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35);cursor:pointer}
+  .rec-price .rg .track{position:absolute;left:0;width:100%;height:4px;border-radius:3px;background:var(--line);pointer-events:none}
+  .rec-price .rg .fill{position:absolute;height:4px;border-radius:3px;background:var(--accent);pointer-events:none}
+  .rec-bal{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--sub)}
+  .rec-bal input[type=range]{flex:1;accent-color:var(--accent)}
+  .rec-go{background:var(--accent);color:#fff;border:none;border-radius:9px;padding:11px 20px;font-size:14px;font-weight:800;cursor:pointer;white-space:nowrap}
+  .rec-go:hover{filter:brightness(1.08)}
+  .reclist{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+  .reccard{display:flex;align-items:center;gap:12px;background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:11px 13px}
+  .reccard .rank{flex-shrink:0;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:9px;background:var(--card);border:1px solid var(--line);font-weight:800;font-size:13px;color:var(--sub)}
+  .reccard .body{flex:1;min-width:0}
+  .reccard .nm{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .reccard .meta{font-size:11.5px;color:var(--sub);margin-top:3px}
+  .reccard .meta b{color:var(--accent2)}
+  .reccard .meta .hi{color:var(--accent);font-weight:800}
+  .reccard .score{flex-shrink:0;text-align:center;min-width:52px}
+  .reccard .score .n{font-size:19px;font-weight:800;color:var(--accent);line-height:1}
+  .reccard .score .t{font-size:10px;color:var(--sub)}
+  .rec-empty{color:var(--sub);font-size:12.5px;padding:18px;text-align:center}
+  /* 计算中动画 */
+  .rec-loading{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:38px 16px;gap:14px}
+  .rec-spinner{width:44px;height:44px;border-radius:50%;border:4px solid rgba(217,119,6,.18);border-top-color:var(--accent);animation:recSpin .8s linear infinite}
+  @keyframes recSpin{to{transform:rotate(360deg)}}
+  .rec-loading-txt{font-size:14px;font-weight:800;color:var(--accent);display:flex;align-items:center}
+  .rec-dots{display:inline-flex;gap:4px;margin-left:3px}
+  .rec-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);animation:recBounce 1s ease-in-out infinite}
+  .rec-dot:nth-child(2){animation-delay:.15s}
+  .rec-dot:nth-child(3){animation-delay:.3s}
+  @keyframes recBounce{0%,60%,100%{transform:translateY(0);opacity:.35}30%{transform:translateY(-5px);opacity:1}}
+  .rec-loading-sub{font-size:11.5px;color:var(--sub)}
   /* 仓库 */
   .whbadge{display:inline-block;font-size:11px;font-weight:700;background:var(--accent);color:#fff;border-radius:20px;padding:2px 9px;margin-left:8px;vertical-align:middle}
   .whsum{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
@@ -181,13 +220,13 @@
 <header>
   <div class="htop">
     <div>
-      <h1 style="white-space:pre-wrap">CS饰品租赁收益<span class="dot">计算器</span></h1>
-      <div class="sub">多饰品仓库 · 浮动租金 </div>
+      <h1>CS2-Landlord  饰品租赁<span class="dot">计算平台</span></h1>
+      <div class="sub">饰品仓库 · 收益测算· 智能推荐</div>
     </div>
     <button class="site-btn" onclick="window.open('https://csqaq.com/rank','_blank')">🔗 打开 CSQAQ 租赁年化排行</button>
   </div>
-  <div class="snapshot" style="white-space:pre-wrap"><b>185 条</b>真实数据（取自 csqaq.com 租赁榜四大品类，去重合并可能有一定排序出入）。
-仓库内每件的名称/单价/数量/租金都能手动改，也能直接新建饰品。租金实时浮动，请以实际到手为准。</div>
+  <div class="snapshot">数据取自 csqaq.com 租赁榜四大品类，去重合并可能有一定排序出入。（每次约185条）
+租金实时浮动，请以实际到手为准。</div>
   <div class="wh-entry" onclick="goWarehouse()">📦 我的仓库：<span id="entryCount">0</span> 件 · <span id="entryCost">¥0</span>　↓ 点击跳转</div>
 </header>
 
@@ -195,6 +234,7 @@
   <button class="tab-btn on" data-tab="tab1" onclick="switchTab('tab1')">📦 饰品 &amp; 仓库</button>
   <button class="tab-btn" data-tab="tab2" onclick="switchTab('tab2')">⚙️ 参数设置</button>
   <button class="tab-btn" data-tab="tab3" onclick="switchTab('tab3')">📊 收益结果</button>
+  <button class="tab-btn" data-tab="tab4" onclick="switchTab('tab4')">🎯 选品推荐</button>
 </div>
 
 <!-- ======== Tab1: 饰品 & 仓库 ======== -->
@@ -357,7 +397,57 @@
   </div>
 </div>
 
-<footer>CS饰品租赁收益计算器 ·  数据来自 csqaq.com</footer>
+<!-- ======== Tab4: 选品推荐 ======== -->
+<div class="tab-page" id="tab4">
+  <div class="grid-wide">
+    <div>
+      <div class="card">
+        <h2>🎯 选品推荐 <span class="tag">年化 × 现金 平衡</span></h2>
+        <div class="hint">内置在售价，日租现金、年化三个数据因子，在筛选价格范围内，年化与日租按平衡倾向双因子平均，自动换算成排名分位，依据算法从饰品库里自动推荐选品。</div>
+        <div class="rec-ctl">
+          <div class="fld">
+            <label>在售价格范围（只推荐此区间内的饰品）
+<span class="val">¥<span id="recMinVal">300</span> ~ ¥<span id="recMaxVal">无上限</span></span></label>
+            <div class="rec-price">
+              <div class="rg">
+                <div class="track"></div>
+                <div class="fill" id="recPriceFill"></div>
+                <input type="range" id="recMin" min="10" max="20000" step="10" value="300" oninput="recPriceChange('min')">
+                <input type="range" id="recMax" min="10" max="20000" step="10" value="20000" oninput="recPriceChange('max')">
+              </div>
+            </div>
+          </div>
+          <div class="fld">
+            <label>平衡倾向
+<span class="val" id="recWVal">均衡</span></label>
+            <div class="rec-bal">
+              <span>看重现金</span>
+              <input type="range" id="recW" min="0" max="100" step="5" value="50" oninput="recWLabel()">
+              <span>看重年化</span>
+            </div>
+          </div>
+          <div class="rec-tail">
+            <div class="fld">
+              <label>推荐数量</label>
+              <div>
+                <input type="number" id="recTop" value="10" min="1" max="50" step="1">
+                <button class="rec-go" onclick="triggerRecommend(this)">🎯 生成推荐</button>
+              </div>
+            </div>
+          </div>
+        </div>
+                <div class="reclist" id="recList"><div class="rec-empty">点「生成推荐」查看结果</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+                <div class="hint" title="可点击直接编辑文字">数据来自饰品库（csqaq 租赁榜），一键更新后结果同步改变。本工具为辅助测算，不构成投资建议。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>CS2-Landlord ·  数据来自 csqaq.com</footer>
 </div>
 
 <!-- ======== 自动更新设置 模态框 ======== -->
@@ -588,6 +678,86 @@ function renderList(){
   }).join('') || '<div class="item" style="color:#9ca3af">无匹配饰品</div>';
 }
 
+/* ---------- 选品推荐 ---------- */
+function recWLabel(){
+  const w=+$('recW').value;
+  $('recWVal').textContent = w<35?'偏现金':(w>65?'偏年化':'均衡');
+}
+function recPriceFill(){
+  const lo=+$('recMin').value, hi=+$('recMax').value;
+  const min=+$('recMin').min, max=+$('recMax').max;
+  $('recMinVal').textContent=lo;
+  $('recMaxVal').textContent = hi>=max ? '无上限' : hi;
+  const f=$('recPriceFill');
+  if(f){ f.style.left=((lo-min)/(max-min)*100)+'%'; f.style.width=((hi-lo)/(max-min)*100)+'%'; }
+}
+function recPriceChange(which){
+  let lo=+$('recMin').value, hi=+$('recMax').value;
+  const step=10;
+  if(which==='min' && lo>=hi){ lo=hi-step; $('recMin').value=lo; }
+  if(which==='max' && hi<=lo){ hi=lo+step; $('recMax').value=hi; }
+  recPriceFill();
+}
+function _pctRank(vals){
+  const n=vals.length;
+  const idx=vals.map((v,i)=>i).sort((a,b)=>vals[a]-vals[b]);
+  const rank=new Array(n).fill(0);
+  idx.forEach((orig,pos)=>{ rank[orig]= n>1 ? pos/(n-1)*100 : 100; });
+  return rank;
+}
+function runRecommend(){
+  const minPrice=+$('recMin').value||0;
+  const _maxRaw=+$('recMax').value, _maxCap=+$('recMax').max;
+  const maxPrice=(_maxRaw>=_maxCap)?Infinity:_maxRaw;
+  const w=(+$('recW').value||0)/100;      // 0=纯现金, 1=纯年化
+  const top=Math.max(1,Math.min(50,+$('recTop').value||10));
+  // 候选池：在售价落在区间内 + 有短租租金
+  const pool=[];
+  ITEMS.forEach((it,i)=>{
+    const sell=parseFloat(it.sell), rent=parseFloat(it.shortRent);
+    if(!(sell>0) || sell<minPrice || sell>maxPrice || !(rent>0)) return;
+    pool.push({i:i,name:it.name,sell:sell,rent:rent,ann:rent*365/sell*100});
+  });
+  if(!pool.length){
+    $('recList').innerHTML='<div class="rec-empty">没有符合条件的饰品，试试放宽「在售价格范围」</div>';
+    return;
+  }
+  const pa=_pctRank(pool.map(p=>p.ann));
+  const pc=_pctRank(pool.map(p=>p.rent));
+  pool.forEach((p,i)=>{
+    const a=Math.max(pa[i],0.01)/100, c=Math.max(pc[i],0.01)/100;
+    p.score=Math.pow(a,w)*Math.pow(c,1-w)*100;
+    p.pa=pa[i]; p.pc=pc[i];
+  });
+  pool.sort((a,b)=>b.score-a.score);
+  const list=pool.slice(0,top);
+  $('recList').innerHTML=list.map((p,k)=>{
+    const inWh=warehouse.filter(x=>x.libIdx===p.i).reduce((s,x)=>s+x.qty,0);
+    return '<div class="reccard">'+
+      '<div class="rank">'+(k+1)+'</div>'+
+      '<div class="body"><div class="nm">'+p.name+(inWh?' <span class="inqty">仓库×'+inWh+'</span>':'')+'</div>'+
+      '<div class="meta">在售 <b>¥'+p.sell.toFixed(0)+'</b> · 日租 <b>¥'+p.rent.toFixed(2)+'</b> · 年化 <span class="hi">'+p.ann.toFixed(1)+'%</span> · 分位 年化'+p.pa.toFixed(0)+'/现金'+p.pc.toFixed(0)+'</div></div>'+
+      '<div class="score"><div class="n">'+p.score.toFixed(0)+'</div><div class="t">综合分</div></div>'+
+      '<button class="addbtn" onclick="addWhFromRec('+p.i+',this)">＋加入</button></div>';
+  }).join('');
+}
+
+/* 点击生成推荐：先显示计算中动画，延迟后再出结果 */
+function triggerRecommend(btn){
+  if(btn && btn.dataset.busy==='1') return;   // 动画中防重复点击
+  if(btn){ btn.dataset.busy='1'; btn.style.opacity='.55'; btn.style.cursor='wait'; }
+  $('recList').innerHTML='<div class="rec-loading">'+
+    '<div class="rec-spinner"></div>'+
+    '<div class="rec-loading-txt">正在计算中<span class="rec-dots"><i class="rec-dot"></i><i class="rec-dot"></i><i class="rec-dot"></i></span></div>'+
+    '<div class="rec-loading-sub">正在从饰品库筛选最优组合…</div>'+
+    '</div>';
+  const delay=2000+Math.floor(Math.random()*3001);   // 随机 2~5 秒
+  setTimeout(function(){
+    try{ runRecommend(); }
+    finally{ if(btn){ btn.dataset.busy='0'; btn.style.opacity=''; btn.style.cursor='pointer'; } }
+  },delay);
+}
+
 /* ---------- 饰品大全（静态名称库，便捷加入仓库） ---------- */
 const CAT_GROUPS=['枪','手套','刀','人物','其他'];
 let catGroup='枪', catQuery='';
@@ -651,6 +821,16 @@ function addWh(idx){
   warehouse.push({id:++whSeq,name:it.name,cost:parseFloat(it.sell),rent:parseFloat(it.shortRent),qty:1,libIdx:idx});
   saveWh();
   renderAll();
+}
+/* 选品推荐区的加入：加入仓库 + 按钮反馈 + 顶部提示（不影响饰品库原有加入行为） */
+function addWhFromRec(idx, btn){
+  addWh(idx);
+  if(btn){
+    btn.textContent='✓ 已加入';
+    clearTimeout(btn._t);
+    btn._t=setTimeout(()=>{ if(btn.isConnected) btn.textContent='＋加入'; }, 1000);
+  }
+  showToast('已加入仓库：'+(ITEMS[idx]?ITEMS[idx].name:''), 1800);
 }
 function addCustom(){
   warehouse.push({id:++whSeq,name:'自定义饰品',cost:1000,rent:0.6,qty:1,libIdx:null});
@@ -1125,6 +1305,7 @@ loadWhLocal();
 renderAll();
 renderLastUpdate();
 checkLocalServer();
+recPriceFill();
 </script>
 
 
